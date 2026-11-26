@@ -36,10 +36,29 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Arena paleti — src/styles.css içindeki --arena-* token'larıyla aynı tonlar.
+const C = {
+  paper: "#fbf8f1",
+  paperDeep: "#efe7d7",
+  ink: "#2b2721",
+  line: "rgba(90,80,60,0.09)",
+  accent: "#1c6157",
+  clay: "#b0512c",
+  amber: "#c08a3e",
+  sage: "#4f7a53",
+  steel: "#4a6f92",
+  navy: "#3c4a72",
+};
+const ENEMY_TONES = ["#b0512c", "#a4482a", "#bd6238"];
+const withAlpha = (hex: string, a: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
 type Vec = { x: number; y: number };
-type Enemy = Vec & { vx: number; vy: number; r: number; hue: number; hp: number; maxHp: number; hit: number };
+type Enemy = Vec & { vx: number; vy: number; r: number; color: string; hp: number; maxHp: number; hit: number };
 type Bullet = Vec & { vx: number; vy: number; r: number; dmg: number; life: number };
-type Particle = Vec & { vx: number; vy: number; life: number; max: number; r: number; hue: number };
+type Particle = Vec & { vx: number; vy: number; life: number; max: number; r: number; color: string };
 type ItemKind = "freeze" | "burn";
 type Item = Vec & { kind: ItemKind; life: number };
 
@@ -328,7 +347,7 @@ function Index() {
       });
     };
 
-    const burst = (x: number, y: number, n: number, hue: number, power = 3) => {
+    const burst = (x: number, y: number, n: number, color: string, power = 3) => {
       for (let i = 0; i < n; i++) {
         const a = Math.random() * Math.PI * 2;
         const s = Math.random() * power + 0.5;
@@ -341,7 +360,7 @@ function Index() {
           life: max,
           max,
           r: 1 + Math.random() * 3,
-          hue,
+          color,
         });
       }
     };
@@ -372,12 +391,12 @@ function Index() {
         vx: 0,
         vy: 0,
         r: 10 + Math.random() * 4,
-        hue: 350 + Math.random() * 20,
+        color: ENEMY_TONES[Math.floor(Math.random() * ENEMY_TONES.length)]!,
         hp: maxHpE,
         maxHp: maxHpE,
         hit: 0,
       });
-      burst(x, y, 8, 355, 2);
+      burst(x, y, 8, C.clay, 2);
     };
 
     const start = (m: Mode = "classic") => {
@@ -479,11 +498,11 @@ function Index() {
       setMaxHp(player.maxHp);
       setLevel(levelNo);
       setPhase("playing");
-      burst(player.x, player.y, 40, 140, 4);
+      burst(player.x, player.y, 40, C.accent, 4);
     };
 
     const gameOver = () => {
-      burst(player.x, player.y, 60, 190, 6);
+      burst(player.x, player.y, 60, C.clay, 6);
       shake = 16;
       const final = Math.floor(elapsed * 10) / 10;
       setScore(final);
@@ -505,7 +524,7 @@ function Index() {
         shrinkCharges -= 1;
         shrinkTimer = 0.5;
         setShrinks(shrinkCharges);
-        burst(player.x, player.y, 16, 190, 2);
+        burst(player.x, player.y, 16, C.accent, 2);
       }
     };
     const onKeyUp = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase());
@@ -595,7 +614,7 @@ function Index() {
         }
         player.x = Math.max(player.r, Math.min(w - player.r, player.x + player.vx * dt));
         player.y = Math.max(player.r, Math.min(h - player.r, player.y + player.vy * dt));
-        if (sp > 60 && Math.random() < 0.6) burst(player.x, player.y, 1, 190, 0.6);
+        if (sp > 60 && Math.random() < 0.6) burst(player.x, player.y, 1, C.accent, 0.6);
 
         // difficulty
         const steps = Math.floor(elapsed / 15);
@@ -611,7 +630,7 @@ function Index() {
 
 
         const killEnemy = (en: Enemy) => {
-          burst(en.x, en.y, 18, en.hue, 3.5);
+          burst(en.x, en.y, 18, en.color, 3.5);
           killCount += 1;
           setKills(killCount);
           if (player.lifesteal > 0) {
@@ -636,7 +655,7 @@ function Index() {
             freezeTimer = Math.max(freezeTimer, 1);
             flashRing = 1;
             const dmg = 20 + player.nova * 15;
-            burst(player.x, player.y, 40, 195, 5);
+            burst(player.x, player.y, 40, C.steel, 5);
             for (const en of enemies) {
               if (Math.hypot(en.x - player.x, en.y - player.y) < 260) {
                 en.hp -= dmg;
@@ -652,7 +671,7 @@ function Index() {
         if (burnTimer > 0) {
           for (const en of enemies) {
             en.hp -= 26 * dt;
-            if (Math.random() < 0.25) burst(en.x, en.y, 1, 25, 1);
+            if (Math.random() < 0.25) burst(en.x, en.y, 1, C.amber, 1);
             if (en.hp <= 0) killEnemy(en);
           }
           enemies = enemies.filter((en) => en.hp > 0);
@@ -665,10 +684,10 @@ function Index() {
             it.life = 0;
             if (it.kind === "freeze") {
               freezeTimer = Math.max(freezeTimer, 3);
-              burst(player.x, player.y, 40, 195, 5);
+              burst(player.x, player.y, 40, C.steel, 5);
             } else {
               burnTimer = Math.max(burnTimer, 3);
-              burst(player.x, player.y, 40, 25, 5);
+              burst(player.x, player.y, 40, C.amber, 5);
             }
             flashRing = 1;
           }
@@ -684,7 +703,7 @@ function Index() {
             if (d < fr + en.r) {
               en.hp -= dps * dt;
               en.hit = 0.06;
-              if (Math.random() < 0.15) burst(en.x, en.y, 1, 28, 1.0);
+              if (Math.random() < 0.15) burst(en.x, en.y, 1, C.amber, 1.0);
               if (en.hp <= 0) killEnemy(en);
             }
           }
@@ -692,7 +711,7 @@ function Index() {
           if (Math.random() < 0.25) {
             const a = Math.random() * Math.PI * 2;
             const rr = Math.random() * fr;
-            burst(player.x + Math.cos(a) * rr, player.y + Math.sin(a) * rr, 1, 28, 0.6);
+            burst(player.x + Math.cos(a) * rr, player.y + Math.sin(a) * rr, 1, C.amber, 0.6);
           }
         }
 
@@ -737,7 +756,7 @@ function Index() {
               en.hp -= b.dmg;
               en.hit = 0.12;
               b.life = 0;
-              burst(b.x, b.y, 5, 45, 2);
+              burst(b.x, b.y, 5, C.ink, 2);
               if (en.hp <= 0) killEnemy(en);
               break;
             }
@@ -762,7 +781,7 @@ function Index() {
             player.hp -= 12 + steps * 2 + steps * steps * 0.25;
             player.invuln = 0.8;
             shake = 10;
-            burst(player.x, player.y, 14, 0, 3);
+            burst(player.x, player.y, 14, C.clay, 3);
             setHp(Math.max(0, Math.ceil(player.hp)));
             if (player.hp <= 0) {
               gameOver();
@@ -806,12 +825,12 @@ function Index() {
         ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
       }
       const g = ctx.createRadialGradient(w / 2, h / 2, 40, w / 2, h / 2, Math.max(w, h) * 0.75);
-      g.addColorStop(0, "#141a2e");
-      g.addColorStop(1, "#080b16");
+      g.addColorStop(0, C.paper);
+      g.addColorStop(1, C.paperDeep);
       ctx.fillStyle = g;
       ctx.fillRect(-40, -40, w + 80, h + 80);
 
-      ctx.strokeStyle = "rgba(120,160,255,0.07)";
+      ctx.strokeStyle = C.line;
       ctx.lineWidth = 1 / zoom;
       const grid = 48;
       ctx.beginPath();
@@ -826,35 +845,37 @@ function Index() {
       ctx.stroke();
 
       if (freezeTimer > 0) {
-        ctx.fillStyle = "rgba(90,200,255,0.10)";
+        ctx.fillStyle = withAlpha(C.steel, 0.14);
         ctx.fillRect(0, 0, w, h);
       }
       if (burnTimer > 0) {
-        ctx.fillStyle = "rgba(255,120,40,0.09)";
+        ctx.fillStyle = withAlpha(C.amber, 0.13);
         ctx.fillRect(0, 0, w, h);
       }
 
       for (const p of particles) {
         const a = Math.max(0, p.life / p.max);
-        ctx.fillStyle = `hsla(${p.hue}, 90%, 65%, ${a})`;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * a + 0.4, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
 
       const t = now / 1000;
 
       for (const it of items) {
         const bob = Math.sin(t * 4 + it.x) * 3;
-        const hue = it.kind === "freeze" ? 195 : 25;
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = `hsl(${hue},95%,60%)`;
-        ctx.fillStyle = `hsl(${hue},95%,62%)`;
+        const col = it.kind === "freeze" ? C.steel : C.amber;
+        ctx.fillStyle = col;
         ctx.beginPath();
         ctx.arc(it.x, it.y + bob, 9, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "#04101a";
+        ctx.strokeStyle = withAlpha(C.ink, 0.35);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = C.paper;
         ctx.font = "bold 11px system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
@@ -864,34 +885,31 @@ function Index() {
       for (const en of enemies) {
         const pulse = 1 + Math.sin(t * 6 + en.x * 0.05) * 0.08;
         const frozen = freezeTimer > 0;
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = frozen ? "hsl(195,95%,65%)" : `hsl(${en.hue},90%,60%)`;
-        ctx.fillStyle = en.hit > 0 ? "#ffffff" : frozen ? "hsl(195,80%,62%)" : `hsl(${en.hue},85%,58%)`;
+        ctx.fillStyle = en.hit > 0 ? C.ink : frozen ? C.steel : en.color;
         ctx.beginPath();
         ctx.arc(en.x, en.y, en.r * pulse, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.strokeStyle = withAlpha(C.ink, 0.25);
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = withAlpha(C.paper, 0.5);
         ctx.beginPath();
         ctx.arc(en.x - en.r * 0.3, en.y - en.r * 0.3, en.r * 0.25, 0, Math.PI * 2);
         ctx.fill();
         if (en.hp < en.maxHp) {
           const bw = en.r * 2.2;
-          ctx.fillStyle = "rgba(0,0,0,0.45)";
+          ctx.fillStyle = withAlpha(C.ink, 0.18);
           ctx.fillRect(en.x - bw / 2, en.y - en.r - 9, bw, 3.5);
-          ctx.fillStyle = "hsl(140,80%,55%)";
+          ctx.fillStyle = C.sage;
           ctx.fillRect(en.x - bw / 2, en.y - en.r - 9, (bw * Math.max(0, en.hp)) / en.maxHp, 3.5);
         }
       }
 
       for (const b of bullets) {
-        ctx.shadowBlur = 14;
-        ctx.shadowColor = "hsl(48,100%,60%)";
-        ctx.fillStyle = "hsl(50,100%,72%)";
+        ctx.fillStyle = C.ink;
         ctx.beginPath();
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
       }
 
       // diğer oyuncular (online)
@@ -901,20 +919,20 @@ function Index() {
           if (now2 - p.ts > 6000) continue;
           const px = Math.max(8, Math.min(w - 8, p.nx * w));
           const py = Math.max(8, Math.min(h - 8, p.ny * h));
-          ctx.globalAlpha = p.alive ? 0.85 : 0.35;
-          ctx.fillStyle = "hsl(275,90%,72%)";
+          ctx.globalAlpha = p.alive ? 0.9 : 0.35;
+          ctx.fillStyle = C.navy;
           ctx.beginPath();
           ctx.arc(px, py, 12, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = "rgba(230,210,255,0.7)";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = withAlpha(C.ink, 0.35);
+          ctx.lineWidth = 1.5;
           ctx.stroke();
           const bw = 34;
-          ctx.fillStyle = "rgba(0,0,0,0.5)";
+          ctx.fillStyle = withAlpha(C.ink, 0.18);
           ctx.fillRect(px - bw / 2, py - 24, bw, 4);
-          ctx.fillStyle = "hsl(275,90%,68%)";
+          ctx.fillStyle = C.navy;
           ctx.fillRect(px - bw / 2, py - 24, (bw * Math.max(0, p.hp)) / Math.max(1, p.maxHp), 4);
-          ctx.fillStyle = "rgba(235,235,255,0.9)";
+          ctx.fillStyle = C.ink;
           ctx.font = "11px system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(p.alive ? p.name : `${p.name} 💀`, px, py - 28);
@@ -927,34 +945,34 @@ function Index() {
         if (player.flame) {
           const fr = player.flameRange * (1 + Math.sin(t * 8) * 0.02);
           const fg = ctx.createRadialGradient(player.x, player.y, player.r, player.x, player.y, fr);
-          fg.addColorStop(0, "rgba(255,170,90,0.16)");
-          fg.addColorStop(0.7, "rgba(255,140,70,0.08)");
-          fg.addColorStop(1, "rgba(255,130,60,0)");
+          fg.addColorStop(0, withAlpha(C.amber, 0.18));
+          fg.addColorStop(0.7, withAlpha(C.amber, 0.09));
+          fg.addColorStop(1, withAlpha(C.amber, 0));
           ctx.fillStyle = fg;
           ctx.beginPath();
           ctx.arc(player.x, player.y, fr, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = "rgba(255,160,90,0.22)";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = withAlpha(C.amber, 0.35);
+          ctx.lineWidth = 1.5;
           ctx.stroke();
         }
         const flash = player.invuln > 0 && Math.floor(t * 20) % 2 === 0;
         ctx.globalAlpha = flash ? 0.45 : 1;
-        ctx.shadowBlur = 24;
-        ctx.shadowColor = "hsl(190,100%,60%)";
-        ctx.fillStyle = "hsl(185,100%,70%)";
+        ctx.fillStyle = C.accent;
         ctx.beginPath();
         ctx.arc(player.x, player.y, player.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
-        ctx.strokeStyle = "rgba(255,255,255,0.9)";
+        ctx.strokeStyle = withAlpha(C.ink, 0.35);
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.strokeStyle = withAlpha(C.accent, 0.4);
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(player.x, player.y, player.r + 4 + Math.sin(t * 5) * 1.5, 0, Math.PI * 2);
         ctx.stroke();
         ctx.globalAlpha = 1;
         if (flashRing > 0) {
-          ctx.strokeStyle = `rgba(140,230,255,${flashRing})`;
+          ctx.strokeStyle = withAlpha(C.accent, flashRing * 0.8);
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.arc(player.x, player.y, 40 + (1 - flashRing) * 220, 0, Math.PI * 2);

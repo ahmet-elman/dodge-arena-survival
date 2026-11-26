@@ -63,73 +63,87 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  /* kâğıt + mürekkep + tek vurgu (çam yeşili) */
+  --background: oklch(0.972 0.008 85);
+  --foreground: oklch(0.29 0.02 60);
+  --card: oklch(0.995 0.004 85);
+  --card-foreground: oklch(0.29 0.02 60);
+  --popover: oklch(0.995 0.004 85);
+  --popover-foreground: oklch(0.29 0.02 60);
+  --primary: oklch(0.46 0.09 175);
+  --primary-foreground: oklch(0.98 0.006 85);
+  --secondary: oklch(0.945 0.012 85);
+  --secondary-foreground: oklch(0.29 0.02 60);
+  --muted: oklch(0.945 0.012 85);
+  --muted-foreground: oklch(0.55 0.02 60);
+  --accent: oklch(0.93 0.02 85);
+  --accent-foreground: oklch(0.29 0.02 60);
+  --destructive: oklch(0.55 0.14 40);
+  --destructive-foreground: oklch(0.98 0.006 85);
+  --border: oklch(0.87 0.02 85);
+  --input: oklch(0.87 0.02 85);
+  --ring: oklch(0.46 0.09 175);
+  --chart-1: oklch(0.55 0.14 40);
+  --chart-2: oklch(0.46 0.09 175);
+  --chart-3: oklch(0.66 0.12 70);
+  --chart-4: oklch(0.52 0.1 150);
+  --chart-5: oklch(0.52 0.08 240);
+  --sidebar: oklch(0.945 0.012 85);
+  --sidebar-foreground: oklch(0.29 0.02 60);
+  --sidebar-primary: oklch(0.46 0.09 175);
+  --sidebar-primary-foreground: oklch(0.98 0.006 85);
+  --sidebar-accent: oklch(0.93 0.02 85);
+  --sidebar-accent-foreground: oklch(0.29 0.02 60);
+  --sidebar-border: oklch(0.87 0.02 85);
+  --sidebar-ring: oklch(0.46 0.09 175);
+
+  /* arena yüzeyleri — canvas paletiyle (index.tsx) birebir aynı tonlar */
+  --arena-paper: oklch(0.972 0.008 85);
+  --arena-paper-deep: oklch(0.925 0.018 85);
+  --arena-ink: oklch(0.29 0.02 60);
+  --arena-line: oklch(0.87 0.02 85);
+  --arena-accent: oklch(0.46 0.09 175);
+  --arena-clay: oklch(0.55 0.14 40);
+  --arena-amber: oklch(0.66 0.12 70);
+  --arena-sage: oklch(0.52 0.1 150);
+  --arena-steel: oklch(0.52 0.08 240);
+  --arena-navy: oklch(0.4 0.08 265);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: oklch(0.29 0.02 60);
+  --foreground: oklch(0.972 0.008 85);
+  --card: oklch(0.35 0.02 60);
+  --card-foreground: oklch(0.972 0.008 85);
+  --popover: oklch(0.35 0.02 60);
+  --popover-foreground: oklch(0.972 0.008 85);
+  --primary: oklch(0.72 0.08 175);
+  --primary-foreground: oklch(0.22 0.02 60);
+  --secondary: oklch(0.4 0.02 60);
+  --secondary-foreground: oklch(0.972 0.008 85);
+  --muted: oklch(0.4 0.02 60);
+  --muted-foreground: oklch(0.75 0.02 85);
+  --accent: oklch(0.4 0.02 60);
+  --accent-foreground: oklch(0.972 0.008 85);
+  --destructive: oklch(0.68 0.14 40);
+  --destructive-foreground: oklch(0.22 0.02 60);
+  --border: oklch(0.45 0.02 60);
+  --input: oklch(0.45 0.02 60);
+  --ring: oklch(0.72 0.08 175);
+  --chart-1: oklch(0.68 0.14 40);
+  --chart-2: oklch(0.72 0.08 175);
+  --chart-3: oklch(0.75 0.1 70);
+  --chart-4: oklch(0.7 0.1 150);
+  --chart-5: oklch(0.7 0.08 240);
+  --sidebar: oklch(0.35 0.02 60);
+  --sidebar-foreground: oklch(0.972 0.008 85);
+  --sidebar-primary: oklch(0.72 0.08 175);
+  --sidebar-primary-foreground: oklch(0.22 0.02 60);
+  --sidebar-accent: oklch(0.4 0.02 60);
+  --sidebar-accent-foreground: oklch(0.972 0.008 85);
+  --sidebar-border: oklch(0.45 0.02 60);
+  --sidebar-ring: oklch(0.72 0.08 175);
 }
 
 @layer base {
@@ -150,8 +164,9 @@
   align-items: center;
   justify-content: center;
   padding: clamp(0.75rem, 2vw, 2rem);
-  background: radial-gradient(circle at 50% 0%, #16203c 0%, #070a13 60%);
-  color: #e9f1ff;
+  background:
+    linear-gradient(180deg, var(--arena-paper) 0%, var(--arena-paper-deep) 100%);
+  color: var(--arena-ink);
   font-family:
     ui-sans-serif,
     system-ui,
@@ -182,10 +197,7 @@
   font-size: clamp(1.5rem, 5vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(92deg, #6ee7ff, #a78bfa 60%, #ff6b8b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--arena-ink);
 }
 
 .arena-stats {
@@ -199,8 +211,9 @@
   min-width: 74px;
   padding: 0.35rem 0.6rem;
   border-radius: 0.7rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
+  color: var(--arena-ink);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
 }
@@ -210,7 +223,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.55;
+  color: var(--muted-foreground);
 }
 
 .arena-stage {
@@ -220,8 +233,8 @@
   max-height: 72dvh;
   border-radius: 1.1rem;
   overflow: hidden;
-  border: 1px solid rgba(140, 180, 255, 0.18);
-  box-shadow: 0 30px 80px -30px rgba(80, 140, 255, 0.5);
+  border: 1px solid var(--arena-line);
+  box-shadow: 0 18px 40px -28px rgba(43, 39, 33, 0.45);
   touch-action: none;
 }
 
@@ -242,8 +255,8 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(6, 9, 18, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(247, 244, 236, 0.82);
+  backdrop-filter: blur(4px);
   animation: arena-fade 0.25s ease-out;
 }
 
@@ -251,8 +264,10 @@
   text-align: center;
   padding: 1.5rem 1.75rem;
   border-radius: 1rem;
-  background: rgba(20, 27, 48, 0.85);
-  border: 1px solid rgba(150, 190, 255, 0.2);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
+  color: var(--arena-ink);
+  box-shadow: 0 14px 34px -26px rgba(43, 39, 33, 0.5);
   max-width: 22rem;
   animation: arena-pop 0.25s ease-out;
 }
@@ -266,36 +281,35 @@
 .arena-card p {
   margin: 0 0 0.9rem;
   font-size: 0.9rem;
-  opacity: 0.75;
+  color: var(--muted-foreground);
   line-height: 1.45;
 }
 
 .arena-score {
   font-size: 2.4rem !important;
   font-weight: 800;
-  opacity: 1 !important;
   margin-bottom: 0.2rem !important;
-  color: #6ee7ff;
+  color: var(--arena-accent);
 }
 
 .arena-btn {
   cursor: pointer;
-  border: 0;
+  border: 1px solid transparent;
   padding: 0.7rem 1.5rem;
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 700;
-  color: #06111c;
-  background: linear-gradient(92deg, #6ee7ff, #a78bfa);
-  box-shadow: 0 10px 30px -10px rgba(110, 231, 255, 0.8);
+  color: var(--primary-foreground);
+  background: var(--arena-accent);
+  box-shadow: 0 8px 20px -14px rgba(28, 97, 87, 0.8);
   transition:
     transform 0.15s ease,
-    filter 0.15s ease;
+    background 0.15s ease;
 }
 
 .arena-btn:hover {
-  transform: translateY(-2px) scale(1.03);
-  filter: brightness(1.08);
+  transform: translateY(-1px);
+  background: oklch(0.41 0.09 175);
 }
 
 .arena-btn:active {
@@ -306,7 +320,7 @@
   margin: 0;
   text-align: center;
   font-size: 0.78rem;
-  opacity: 0.5;
+  color: var(--muted-foreground);
 }
 
 .arena-hpbar {
@@ -314,26 +328,32 @@
   height: 18px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--secondary);
+  border: 1px solid var(--arena-line);
 }
 
 .arena-hpfill {
   height: 100%;
-  background: linear-gradient(90deg, #34d399, #a3e635 70%, #fbbf24);
+  background: var(--arena-sage);
   transition: width 0.2s ease;
 }
 
 .arena-hptext {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
+  height: 15px;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--arena-line);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #05121a;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: var(--arena-ink);
 }
 
 .arena-card-wide {
@@ -360,9 +380,9 @@
   padding: 0.75rem 0.6rem;
   border-radius: 0.85rem;
   text-align: center;
-  color: #e9f1ff;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(150, 190, 255, 0.25);
+  color: var(--arena-ink);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
   transition:
     transform 0.15s ease,
     background 0.15s ease,
@@ -370,9 +390,9 @@
 }
 
 .arena-choice:hover {
-  transform: translateY(-3px);
-  background: rgba(110, 231, 255, 0.14);
-  border-color: rgba(110, 231, 255, 0.6);
+  transform: translateY(-2px);
+  background: oklch(0.96 0.03 175);
+  border-color: var(--arena-accent);
 }
 
 .arena-choice-icon {
@@ -387,7 +407,7 @@
 .arena-choice em {
   font-style: normal;
   font-size: 0.72rem;
-  opacity: 0.65;
+  color: var(--muted-foreground);
   line-height: 1.35;
 }
 
@@ -419,9 +439,8 @@
   width: 128px;
   height: 128px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(160, 200, 255, 0.25);
-  backdrop-filter: blur(6px);
+  background: rgba(43, 39, 33, 0.06);
+  border: 1px solid var(--arena-line);
   touch-action: none;
   z-index: 5;
 }
@@ -434,8 +453,8 @@
   height: 56px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 35% 30%, hsl(185 100% 78%), hsl(190 90% 52%));
-  box-shadow: 0 0 18px hsl(190 100% 60% / 0.55);
+  background: var(--arena-accent);
+  border: 1px solid rgba(43, 39, 33, 0.25);
   pointer-events: none;
 }
 
@@ -446,8 +465,8 @@
   gap: 0.55rem;
   padding: 0.75rem 0.85rem 0.9rem;
   border-radius: 1rem;
-  background: rgba(20, 27, 48, 0.72);
-  border: 1px solid rgba(150, 190, 255, 0.22);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
   animation: arena-pop 0.2s ease-out;
 }
 
@@ -462,7 +481,7 @@
 
 .arena-panel-head span {
   font-size: 0.74rem;
-  opacity: 0.6;
+  color: var(--muted-foreground);
 }
 
 .arena-choices-4 {
@@ -487,20 +506,20 @@
   font-weight: 800;
   padding: 0.05rem 0.36rem;
   border-radius: 999px;
-  background: rgba(110, 231, 255, 0.18);
-  border: 1px solid rgba(110, 231, 255, 0.4);
-  opacity: 0.85;
+  background: var(--secondary);
+  border: 1px solid var(--arena-line);
+  color: var(--muted-foreground);
 }
 
 .arena-choice.is-picked {
-  background: rgba(110, 231, 255, 0.22);
-  border-color: rgba(110, 231, 255, 0.75);
-  transform: translateY(-2px);
+  background: oklch(0.93 0.05 175);
+  border-color: var(--arena-accent);
+  transform: translateY(-1px);
 }
 
 .arena-choice:disabled {
   cursor: default;
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .arena-modes {
@@ -511,15 +530,19 @@
 }
 
 .arena-btn-flame {
-  color: #240a02;
-  background: linear-gradient(92deg, #ffd166, #ff6b35);
-  box-shadow: 0 10px 30px -10px rgba(255, 120, 50, 0.8);
+  color: var(--primary-foreground);
+  background: var(--arena-clay);
+  box-shadow: 0 8px 20px -14px rgba(176, 81, 44, 0.8);
+}
+
+.arena-btn-flame:hover {
+  background: oklch(0.5 0.14 40);
 }
 
 .arena-modehint {
   margin: 0.7rem 0 0 !important;
   font-size: 0.76rem !important;
-  opacity: 0.6 !important;
+  color: var(--muted-foreground) !important;
 }
 
 /* ---------- Hesap ve rekor tablosu ---------- */
@@ -533,7 +556,11 @@
   justify-content: flex-end;
   gap: 0.6rem;
   font-size: 0.8rem;
-  opacity: 0.9;
+  color: var(--muted-foreground);
+}
+
+.arena-account strong {
+  color: var(--arena-ink);
 }
 
 .arena-tab {
@@ -542,20 +569,25 @@
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #e9f1ff;
+  color: var(--arena-ink);
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(150, 190, 255, 0.25);
-  transition: background 0.15s ease, border-color 0.15s ease;
+  background: var(--card);
+  border: 1px solid var(--arena-line);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .arena-tab:hover {
-  background: rgba(110, 231, 255, 0.16);
+  background: oklch(0.96 0.03 175);
+  border-color: var(--arena-accent);
 }
 
 .arena-tab.is-active {
-  background: rgba(110, 231, 255, 0.22);
-  border-color: rgba(110, 231, 255, 0.7);
+  background: var(--arena-accent);
+  border-color: var(--arena-accent);
+  color: var(--primary-foreground);
 }
 
 .arena-board {
@@ -564,8 +596,8 @@
   gap: 0.55rem;
   padding: 0.8rem 0.9rem 0.95rem;
   border-radius: 1rem;
-  background: rgba(20, 27, 48, 0.72);
-  border: 1px solid rgba(150, 190, 255, 0.22);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
 }
 
 .arena-board-head {
@@ -597,14 +629,14 @@
   gap: 0.6rem;
   padding: 0.4rem 0.55rem;
   border-radius: 0.6rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--secondary);
   font-size: 0.84rem;
   font-variant-numeric: tabular-nums;
 }
 
 .arena-rank {
   font-weight: 800;
-  opacity: 0.6;
+  color: var(--muted-foreground);
 }
 
 .arena-name {
@@ -616,18 +648,18 @@
 
 .arena-kills {
   font-size: 0.74rem;
-  opacity: 0.55;
+  color: var(--muted-foreground);
 }
 
 .arena-time {
   font-weight: 800;
-  color: #6ee7ff;
+  color: var(--arena-accent);
 }
 
 .arena-board-empty {
   margin: 0;
   font-size: 0.82rem;
-  opacity: 0.6;
+  color: var(--muted-foreground);
 }
 
 /* Giriş / kayıt sayfası */
@@ -639,8 +671,9 @@
   gap: 0.85rem;
   padding: 1.4rem;
   border-radius: 1.1rem;
-  background: rgba(20, 27, 48, 0.8);
-  border: 1px solid rgba(150, 190, 255, 0.22);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
+  box-shadow: 0 14px 34px -26px rgba(43, 39, 33, 0.5);
   text-align: center;
 }
 
@@ -663,40 +696,45 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  opacity: 0.7;
+  color: var(--muted-foreground);
 }
 
 .arena-form input {
   padding: 0.55rem 0.7rem;
   border-radius: 0.6rem;
   font-size: 0.9rem;
-  color: #e9f1ff;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(150, 190, 255, 0.25);
+  color: var(--arena-ink);
+  background: var(--background);
+  border: 1px solid var(--arena-line);
   outline: none;
 }
 
 .arena-form input:focus {
-  border-color: rgba(110, 231, 255, 0.7);
+  border-color: var(--arena-accent);
+  box-shadow: 0 0 0 3px rgba(28, 97, 87, 0.14);
 }
 
 .arena-btn-ghost {
-  color: #e9f1ff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(150, 190, 255, 0.3);
+  color: var(--arena-ink);
+  background: var(--card);
+  border: 1px solid var(--arena-line);
   box-shadow: none;
+}
+
+.arena-btn-ghost:hover {
+  background: var(--secondary);
 }
 
 .arena-err {
   margin: 0;
   font-size: 0.8rem;
-  color: #ff8fa3;
+  color: var(--arena-clay);
 }
 
 .arena-msg {
   margin: 0;
   font-size: 0.8rem;
-  color: #7ee7b8;
+  color: var(--arena-sage);
 }
 
 .arena-link {
@@ -708,7 +746,7 @@
 .arena-online {
   margin-top: 14px;
   padding-top: 14px;
-  border-top: 1px solid rgba(140, 180, 255, 0.18);
+  border-top: 1px solid var(--arena-line);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -716,7 +754,7 @@
 }
 .arena-code {
   letter-spacing: 4px;
-  color: hsl(275, 90%, 78%);
+  color: var(--arena-accent);
 }
 .arena-roster {
   list-style: none;
@@ -727,10 +765,10 @@
   gap: 8px;
   justify-content: center;
   font-size: 0.9rem;
-  opacity: 0.9;
 }
 .arena-roster li {
-  background: rgba(140, 180, 255, 0.1);
+  background: var(--secondary);
+  border: 1px solid var(--arena-line);
   border-radius: 999px;
   padding: 4px 10px;
 }
@@ -739,13 +777,18 @@
   gap: 8px;
 }
 .arena-input {
-  background: rgba(10, 14, 28, 0.9);
-  border: 1px solid rgba(140, 180, 255, 0.3);
+  background: var(--background);
+  border: 1px solid var(--arena-line);
   border-radius: 10px;
-  color: inherit;
+  color: var(--arena-ink);
   padding: 8px 12px;
   width: 130px;
   letter-spacing: 3px;
   text-align: center;
   text-transform: uppercase;
+  outline: none;
+}
+.arena-input:focus {
+  border-color: var(--arena-accent);
+  box-shadow: 0 0 0 3px rgba(28, 97, 87, 0.14);
 }

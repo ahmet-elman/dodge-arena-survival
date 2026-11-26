@@ -77,11 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Dodge Arena" },
+      {
+        name: "description",
+        content: "Dodge Arena: hayatta kalma arkad oyunu. Düşmanlardan kaç, otomatik saldır, her 15 saniyede güçlen.",
+      },
+      { name: "author", content: "Dodge Arena" },
+      { property: "og:title", content: "Dodge Arena" },
+      {
+        property: "og:description",
+        content: "Tarayıcıda oynanan hızlı hayatta kalma oyunu: kaç, saldır, güçlen, rekorunu koru.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
